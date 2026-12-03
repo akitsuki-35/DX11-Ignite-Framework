@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/09/23
-*	@updated : 2026/09/23
+*	@updated : 2026/12/03
 *============================================================*/
 #pragma once
 
@@ -19,9 +19,9 @@ class UIRenderer;
 *	@class	: Sprite2D
 *	@brief	: 2Dテクスチャオブジェクト
 *============================================================*/
-class Sprite2D final : public GameObject
+class Sprite2D : public GameObject
 {
-private:
+protected:
 	UIRenderer* _mRenderer{ nullptr };
 
 public:

@@ -92,3 +92,8 @@ float Transition::GetTransitionProgress()
 	// トランジション進行度を取得
 	return _mTimer->GetProgress();
 }
+
+bool Transition::IsEnd()
+{
+	return _mTimer->IsTimeUp();
+}

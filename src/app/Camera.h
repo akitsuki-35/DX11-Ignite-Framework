@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/04/26
-*	@updated : 2026/11/11
+*	@updated : 2026/11/30
 *============================================================*/
 #pragma once
 
@@ -49,4 +49,8 @@ public:
 
 	// 対象が視界内か
 	bool IsView(const Vector3& position, float size) const;
+
+	// ターゲット取得・セット
+	Vector3 GetTarget() const { return mTarget; }
+	void SetTarget(const Vector3& target) { mTarget = target; }
 };
