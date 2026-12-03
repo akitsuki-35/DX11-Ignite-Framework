@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/11/15
-*	@updated : 2026/11/16
+*	@updated : 2026/12/03
 *============================================================*/
 #include "RenderTarget.h"
 
@@ -83,9 +83,6 @@ void D3D11::RenderTarget::Reset()
 void D3D11::RenderTarget::ClearColor(const DirectX::XMFLOAT4& color, int index) const
 {
 	// カラーテクスチャをクリア
-	if (index >= _mColors.size()) {
-		return;
-	}
 
 	if (index <= -2) {
 		return;

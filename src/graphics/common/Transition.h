@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/03/29
-*	@updated : 2026/09/16
+*	@updated : 2026/11/30
 *============================================================*/
 #pragma once
 
@@ -71,4 +71,7 @@ public:
 
 	// トランジション進行度取得
 	float GetTransitionProgress();
+
+	// トランジション終了を判定
+	bool IsEnd();
 };
