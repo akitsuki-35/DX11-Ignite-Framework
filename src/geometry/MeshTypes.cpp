@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/07/26
-*	@updated : 2026/11/11
+*	@updated : 2026/12/06
 *============================================================*/
 #include "MeshTypes.h"
 #include "Vector2.h"
@@ -98,17 +98,17 @@ namespace {
         Vector3 position = BASE_VERTEX[index];
 
         // ピボット補正
-        const Vector2 offset = OFFSET_TABLE[static_cast<size_t>(desc.pivot)];
+        const Vector2 offset = OFFSET_TABLE[static_cast<size_t>(desc.Pivot)];
         Vector2 pos = { position.x, position.y };
         pos += offset;
         position = { pos.x, pos.y, position.z };
 
         // 向きを変換
-        position = ConvertAxis(position, AXIS_TABLE[static_cast<size_t>(desc.axis)]);
+        position = ConvertAxis(position, AXIS_TABLE[static_cast<size_t>(desc.Axis)]);
 
         // 頂点パラメータ設定
         vertex.Position = position.ConvertToXMFLOAT3();
-        vertex.Normal = AXIS_TABLE[static_cast<size_t>(desc.axis)].normal.ConvertToXMFLOAT3();
+        vertex.Normal = AXIS_TABLE[static_cast<size_t>(desc.Axis)].normal.ConvertToXMFLOAT3();
         vertex.Diffuse = XMFLOAT4{ 1.0f, 1.0f, 1.0f, 1.0f };
         vertex.TexCoord = UV[index].ConvertToXMFLOAT2();
 
@@ -119,22 +119,74 @@ namespace {
         高さ計算
     ----------------------------------------------------*/
     float CalculateUnevennessHeight(float x, float z, const MeshType::Unevenness::DESC& desc) {
-        const float heightX = std::sin(x * desc.frequency) * desc.height;
-        const float heightZ = std::cos(z * desc.frequency) * desc.height;
+        const float heightX = std::sin(x * desc.Frequency) * desc.Height;
+        const float heightZ = std::cos(z * desc.Frequency) * desc.Height;
 
         return heightX + heightZ;
     }
 }
 
-std::array<Element::VERTEX3D, 4> MeshType::Plane::Create(const DESC& desc)
+MeshType::Plane::DATA MeshType::Plane::Create(const DESC& desc)
 {
+    DATA data{};
+
     std::array<Element::VERTEX3D, 4> vertices{};
 
     for (size_t i = 0; i < vertices.size(); i++) {
         vertices[i] = CreateVertex(i, desc);
     }
 
-    return vertices;
+    // 分割なし
+    if (desc.Divisions == 0) {
+        data.Vertices.assign(vertices.begin(), vertices.end());
+        data.Indices = { 0, 1, 2, 2, 1, 3 };
+        return data;
+    }
+
+    // 分割あり
+    const uint32_t segments = desc.Divisions + 1;
+
+    for (uint32_t i = 0; i <= segments; i++) {
+        float t = static_cast<float>(i) / segments;
+
+        // 上辺から下辺へ補間
+        auto& left = vertices[0];
+        auto& right = vertices[1];
+
+        // 位置を補間
+        left.Position.x += (vertices[2].Position.x - left.Position.x) * t;
+        left.Position.y += (vertices[2].Position.y - left.Position.y) * t;
+        left.Position.z += (vertices[2].Position.z - left.Position.z) * t;
+
+        right.Position.x += (vertices[3].Position.x - right.Position.x) * t;
+        right.Position.y += (vertices[3].Position.y - right.Position.y) * t;
+        right.Position.z += (vertices[3].Position.z - right.Position.z) * t;
+
+        // UVを補間
+        left.TexCoord.x += (vertices[2].TexCoord.x - left.TexCoord.x) * t;
+        left.TexCoord.y += (vertices[2].TexCoord.y - left.TexCoord.y) * t;
+
+        right.TexCoord.x += (vertices[3].TexCoord.x - right.TexCoord.x) * t;
+        right.TexCoord.y += (vertices[3].TexCoord.y - right.TexCoord.y) * t;
+
+        data.Vertices.push_back(left);
+        data.Vertices.push_back(right);
+    }
+
+    // インデックス生成
+    for (uint32_t i = 0; i < segments; i++) {
+        uint32_t n = i * 2;
+
+        data.Indices.push_back(n);
+        data.Indices.push_back(n + 1);
+        data.Indices.push_back(n + 2);
+
+        data.Indices.push_back(n + 1);
+        data.Indices.push_back(n + 3);
+        data.Indices.push_back(n + 2);
+    }
+
+    return data;
 }
 
 MeshType::Unevenness::DATA MeshType::Unevenness::Create(const DESC& desc)
@@ -142,25 +194,25 @@ MeshType::Unevenness::DATA MeshType::Unevenness::Create(const DESC& desc)
     DATA data{};
 
     // 頂点を生成できない場合はreturn
-    if (desc.row < 2 || desc.column < 2) {
+    if (desc.Row < 2 || desc.Column < 2) {
         return data;
     }
 
-    if (desc.width <= 0.0f || desc.depth <= 0.0f) {
+    if (desc.Width <= 0.0f || desc.Depth <= 0.0f) {
         return data;
     }
 
     // 頂点の間隔
-    const float intervalX = desc.width / static_cast<float>(desc.column - 1);
-    const float intervalZ = desc.depth / static_cast<float>(desc.row - 1);
+    const float intervalX = desc.Width / static_cast<float>(desc.Column - 1);
+    const float intervalZ = desc.Depth / static_cast<float>(desc.Row - 1);
 
     // 地形の開始座標
-    const float startX = -desc.width * 0.5f;
-    const float startZ = -desc.depth * 0.5f;
+    const float startX = -desc.Width * 0.5f;
+    const float startZ = -desc.Depth * 0.5f;
 
     // 頂点生成
-    for (uint32_t r = 0; r < desc.row; ++r) {
-        for (uint32_t c = 0; c < desc.column; ++c) {
+    for (uint32_t r = 0; r < desc.Row; ++r) {
+        for (uint32_t c = 0; c < desc.Column; ++c) {
             const float x = startX + static_cast<float>(c) * intervalX;
             const float z = startZ + static_cast<float>(r) * intervalZ;
             const float y = CalculateUnevennessHeight(x, z, desc);
@@ -169,30 +221,30 @@ MeshType::Unevenness::DATA MeshType::Unevenness::Create(const DESC& desc)
             vertex.Position = { x, y, z };
             vertex.Normal = { 0.0f, 1.0f, 0.0f };
             vertex.Diffuse = { 1.0f, 1.0f, 1.0f, 1.0f };
-            vertex.TexCoord = { static_cast<float>(c) / static_cast<float>(desc.column - 1),
-                static_cast<float>(r) / static_cast<float>(desc.row - 1) };
+            vertex.TexCoord = { static_cast<float>(c) / static_cast<float>(desc.Column - 1),
+                static_cast<float>(r) / static_cast<float>(desc.Row - 1) };
 
-            data.vertices.push_back(vertex);
+            data.Vertices.push_back(vertex);
         }
     }
 
     // インデックス生成
-    for (uint32_t r = 0; r < desc.row - 1; ++r) {
-        for (uint32_t c = 0; c < desc.column - 1; ++c) {
+    for (uint32_t r = 0; r < desc.Row - 1; ++r) {
+        for (uint32_t c = 0; c < desc.Column - 1; ++c) {
             // 現在のマスを構成する4頂点を取得
-            const uint32_t leftTop = r * desc.column + c;
+            const uint32_t leftTop = r * desc.Column + c;
             const uint32_t rightTop = leftTop + 1;
-            const uint32_t leftBottom = leftTop + desc.column;
+            const uint32_t leftBottom = leftTop + desc.Column;
             const uint32_t rightBottom = leftBottom + 1;
 
             // インデックスを詰める
-            data.indices.push_back(leftTop);
-            data.indices.push_back(leftBottom);
-            data.indices.push_back(rightTop);
+            data.Indices.push_back(leftTop);
+            data.Indices.push_back(leftBottom);
+            data.Indices.push_back(rightTop);
 
-            data.indices.push_back(rightTop);
-            data.indices.push_back(leftBottom);
-            data.indices.push_back(rightBottom);
+            data.Indices.push_back(rightTop);
+            data.Indices.push_back(leftBottom);
+            data.Indices.push_back(rightBottom);
         }
     }
 
@@ -202,16 +254,16 @@ MeshType::Unevenness::DATA MeshType::Unevenness::Create(const DESC& desc)
 bool MeshType::Unevenness::GetHeight(const DESC& desc, float x, float z, float& height)
 {
     // 地形として成立しないデータの場合はreturn
-    if (desc.row < 2 || desc.column < 2) {
+    if (desc.Row < 2 || desc.Column < 2) {
         return false;
     }
 
-    if (desc.width <= 0.0f || desc.depth <= 0.0f) {
+    if (desc.Width <= 0.0f || desc.Depth <= 0.0f) {
         return false;
     }
 
-    const float halfWidth = desc.width * 0.5f;
-    const float halfDepth = desc.depth * 0.5f;
+    const float halfWidth = desc.Width * 0.5f;
+    const float halfDepth = desc.Depth * 0.5f;
 
     // 地形の範囲外
     if (x < -halfWidth || x > halfWidth || z < -halfDepth || z > halfDepth) {
@@ -219,8 +271,8 @@ bool MeshType::Unevenness::GetHeight(const DESC& desc, float x, float z, float& 
     }
 
     // 頂点の間隔
-    const float intervalX = desc.width / static_cast<float>(desc.column - 1);
-    const float intervalZ = desc.depth / static_cast<float>(desc.row - 1);
+    const float intervalX = desc.Width / static_cast<float>(desc.Column - 1);
+    const float intervalZ = desc.Depth / static_cast<float>(desc.Row - 1);
 
     // 地形左上から見た座標を算出
     const float localX = x + halfWidth;
@@ -231,12 +283,12 @@ bool MeshType::Unevenness::GetHeight(const DESC& desc, float x, float z, float& 
     uint32_t row = static_cast<uint32_t>(localZ / intervalZ);
 
     // 右端・下端対策
-    if (column >= desc.column - 1) {
-        column = desc.column - 2;
+    if (column >= desc.Column - 1) {
+        column = desc.Column - 2;
     }
 
-    if (row >= desc.row - 1) {
-        row = desc.row - 2;
+    if (row >= desc.Row - 1) {
+        row = desc.Row - 2;
     }
 
     // マスの左上座標
