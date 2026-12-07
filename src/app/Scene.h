@@ -11,12 +11,10 @@
 #include "GameObject.h"
 #include "Elements.h"
 #include "Renderer.h"
-#include "Camera.h"
+#include <array>
 #include <list>
 #include <vector>
 #include <memory>
-#include <array>
-#include <algorithm>
 
 /*============================================================
 *	@class	: Scene

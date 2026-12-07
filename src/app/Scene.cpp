@@ -10,6 +10,8 @@
 #include "DeviceManager.h"
 #include "BufferManager.h"
 #include "D3D11Config.h"
+#include "Camera.h"
+#include <algorithm>
 
 void Scene::Finalize()
 {
