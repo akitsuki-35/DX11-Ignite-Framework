@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2025/09/17
-*	@updated : 2026/11/25
+*	@updated : 2026/12/07
 *============================================================*/
 #pragma once
 
@@ -25,9 +25,11 @@ protected:
 	static inline std::list<std::unique_ptr<GameObject>> _mGameObjects{};
 
 	// ポーズ・ヒットストップフラグ
-	// シーンによってマネージャーオブジェクトのクラスが異なるので、マネージャー側からフラグを切り替える
 	static inline bool mPause{ false };
 	static inline bool mHitStop{ false };
+
+	// トランジション中フラグ
+	bool mTransitionWait{ false };
 
 	// ライト
 	static inline Element::LIGHT mLight{};
