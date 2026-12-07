@@ -10,9 +10,13 @@
 
 #include "GameObject.h"
 #include "Elements.h"
+#include "Renderer.h"
+#include "Camera.h"
 #include <list>
 #include <vector>
 #include <memory>
+#include <array>
+#include <algorithm>
 
 /*============================================================
 *	@class	: Scene
@@ -38,6 +42,11 @@ protected:
 	static inline Element::WIND mWind{};
 	static inline bool mWindEnable{ true };
 
+protected:
+	// レイヤー別のキュー
+	static constexpr size_t LAYER{ static_cast<size_t>(Layer::Count) };
+	using LayerQueue = std::array<std::vector<GameObject*>, LAYER>;
+
 public:
 	virtual ~Scene() = default;
 
@@ -46,6 +55,17 @@ public:
 	virtual void Update(double deltaTime);
 	virtual void Draw() const;
 
+protected:
+	// UIとUI以外を区別する描画
+	void drawObjects(const LayerQueue& layerQueue, const bool& ui = false) const;
+
+	// オブジェクト収集
+	void collectObjects(LayerQueue& layerQueue) const;
+
+	// 収集したオブジェクトをソート
+	void sort(LayerQueue& layerQueue) const;
+
+public:
 #ifndef NDEBUG
 	// デバッグ用
 	virtual void Debug();
