@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/13
-*	@updated : 2026/11/16
+*	@updated : 2026/12/07
 *============================================================*/
 #include "SpriteRenderer.h"
 #include "Texture.h"
@@ -36,8 +36,14 @@ void SpriteRenderer::Draw() const
 
 	mMesh.Bind();
 
+	// テクスチャ設定
 	if (material.TextureEnable) {
 		_mTexture->Bind();
+
+		// 法線マップ
+		if (_mNormalTexture) {
+			_mNormalTexture->Bind(1);
+		}
 	}
 
 	if (IsDrawInstanced()) {
@@ -70,10 +76,16 @@ DirectX::XMMATRIX SpriteRenderer::getWorldMatrix() const
 	return _mOwner->GetTransform().GetWorldMatrix();
 }
 
-SpriteRenderer* SpriteRenderer::LoadTexture(const char* fileName, bool isMip)
+SpriteRenderer* SpriteRenderer::LoadTexture(const char* fileName, bool isNormal, bool isMip)
 {
 	// テクスチャ読み込み
-	_mTexture = TextureManager::getInstance().Load(fileName, isMip);
+	if (!isNormal) {
+		_mTexture = TextureManager::getInstance().Load(fileName, isMip);
+	}
+	else {
+		_mNormalTexture = TextureManager::getInstance().Load(fileName, isMip);
+	}
+
 	return this;
 }
 

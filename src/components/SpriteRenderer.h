@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/07/24
-*	@updated : 2026/11/16
+*	@updated : 2026/12/07
 *============================================================*/
 #pragma once
 
@@ -29,6 +29,9 @@ protected:
 	// テクスチャ
 	Texture* _mTexture{ nullptr };
 
+	// 法線テクスチャ
+	Texture* _mNormalTexture{ nullptr };
+
 public:
 	SpriteRenderer(GameObject* owner)
 		: Renderer(owner){
@@ -39,6 +42,7 @@ public:
 	~SpriteRenderer() override = default;
 
 	void Finalize() override {
+		_mNormalTexture = nullptr;
 		_mTexture = nullptr;
 		Renderer::Finalize();
 	}
@@ -52,7 +56,7 @@ private:
 
 public:
 	// テクスチャ読み込み
-	SpriteRenderer* LoadTexture(const char* fileName, bool isMip = false);
+	SpriteRenderer* LoadTexture(const char* fileName, bool isNormal = false, bool isMip = false);
 	SpriteRenderer* SetTexture(Texture* texture);
 
 	// ゲッター

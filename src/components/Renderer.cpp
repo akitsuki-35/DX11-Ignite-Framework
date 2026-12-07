@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/13
-*	@updated : 2026/11/16
+*	@updated : 2026/12/07
 *============================================================*/
 #include "Renderer.h"
 #include "Vector3.h"
@@ -86,14 +86,21 @@ void Renderer::CalcCameraZ(Vector3 cameraPosition, Vector3 cameraForward) const
 	mSortKey.Zdepth = Vector3::Dot(dir, cameraForward);
 }
 
-Renderer* Renderer::SetColor(const DirectX::XMFLOAT4 color)
+Renderer* Renderer::SetColor(const DirectX::XMFLOAT4& color)
 {
 	// カラー設定
 	mColor = color;
 	return this;
 }
 
-Renderer* Renderer::SetParameter(const DirectX::XMFLOAT4 parameter)
+Renderer* Renderer::SetAlpha(const float& color)
+{
+	// アルファ値設定
+	mColor.w = color;
+	return this;
+}
+
+Renderer* Renderer::SetParameter(const DirectX::XMFLOAT4& parameter)
 {
 	// 汎用パラメータ設定
 	mParameter = parameter;
