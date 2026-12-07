@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/09
-*	@updated : 2026/09/16
+*	@updated : 2026/12/07
 *============================================================*/
 #pragma once
 
@@ -32,14 +32,19 @@ private:
 	Audio* _mAudio{ nullptr };
 
 	// ボリューム
-	float mVolume = { 1.0f };
+	float mVolume{ 1.0f };
 
 public:
 	// マスタリングボイス初期化・解放
 	static void InitializeMaster();
 	static void FinalizeMaster();
 
-	using Component::Component;
+	AudioPlayer(GameObject* owner)
+		: Component(owner){}
+	AudioPlayer(){}
+	~AudioPlayer() override{
+		Finalize();
+	}
 
 	void Finalize() override;
 

@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/07/24
-*	@updated : 2026/11/05
+*	@updated : 2026/12/06
 *============================================================*/
 #pragma once
 
@@ -52,7 +52,7 @@ public:
 	~Mesh() = default;
 
 	// 板ポリゴン作成
-	bool CreatePlane(MeshType::Plane::Pivot pivot, MeshType::Plane::Axis axis);
+	bool CreatePlane(MeshType::Plane::Pivot pivot, MeshType::Plane::Axis axis, uint32_t divisions = 0);
 
 	// 凹凸地形作成
 	bool CreateUnevenness(const MeshType::Unevenness::DESC& desc);
@@ -62,4 +62,7 @@ public:
 
 	// インスタンス描画
 	void DrawInstanced(uint32_t instance) const;
+
+private:
+	void reset();
 };

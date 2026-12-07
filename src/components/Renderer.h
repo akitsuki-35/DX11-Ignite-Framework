@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/07/27
-*	@updated : 2026/11/25
+*	@updated : 2026/12/07
 *============================================================*/
 #pragma once
 
@@ -136,8 +136,9 @@ public:
 	SORTKEY& GetSortKey() const { return mSortKey; }
 
 	// セッター
-	Renderer* SetColor(const DirectX::XMFLOAT4 color);
-	Renderer* SetParameter(const DirectX::XMFLOAT4 parameter);
+	Renderer* SetColor(const DirectX::XMFLOAT4& color);
+	Renderer* SetAlpha(const float& color);
+	Renderer* SetParameter(const DirectX::XMFLOAT4& parameter);
 
 private:
 	// ワールド行列取得

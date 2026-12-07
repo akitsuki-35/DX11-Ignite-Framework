@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/07/26
-*	@updated : 2026/11/04
+*	@updated : 2026/12/06
 *============================================================*/
 #pragma once
 
@@ -49,12 +49,20 @@ namespace MeshType {
 		// 初期化用構造体
 		struct DESC
 		{
-			Pivot pivot = Pivot::Center;
-			Axis axis = Axis::XZ;
+			Pivot Pivot{ Pivot::Center };
+			Axis Axis{ Axis::XZ };
+			uint32_t Divisions{ 0 };
+		};
+
+		// 頂点データ
+		struct DATA
+		{
+			std::vector<Element::VERTEX3D> Vertices{};
+			std::vector<uint32_t> Indices{};
 		};
 
 		// 板ポリゴン生成
-		std::array<Element::VERTEX3D, 4> Create(const DESC& desc);
+		DATA Create(const DESC& desc);
 	}
 
 /*--------------------------------------------------
@@ -65,25 +73,25 @@ namespace MeshType {
 		struct DESC
 		{
 			// 縦・横の頂点数
-			uint32_t row{ 10 };
-			uint32_t column{ 10 };
+			uint32_t Row{ 10 };
+			uint32_t Column{ 10 };
 
 			// メッシュの縦幅・横幅
-			float width{ 10.0f };
-			float depth{ 10.0f };
+			float Width{ 10.0f };
+			float Depth{ 10.0f };
 
 			// 高低差
-			float height{ 1.0f };
+			float Height{ 1.0f };
 
 			// 凹凸の間隔
-			float frequency{ 0.5f };
+			float Frequency{ 0.5f };
 		};
 
 		// 地形データ
 		struct DATA
 		{
-			std::vector<Element::VERTEX3D> vertices{};
-			std::vector<uint32_t> indices{};
+			std::vector<Element::VERTEX3D> Vertices{};
+			std::vector<uint32_t> Indices{};
 		};
 
 		// 凹凸地形生成

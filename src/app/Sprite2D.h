@@ -4,11 +4,12 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/09/23
-*	@updated : 2026/12/03
+*	@updated : 2026/12/05
 *============================================================*/
 #pragma once
 
 #include "GameObject.h"
+#include "Vector2.h"
 
 /*------------------------------------------------------------
 	前方宣言
@@ -35,4 +36,5 @@ public:
 	Sprite2D* LoadTexture(const char* fileName);
 	Sprite2D* LoadShader(std::string name);
 	Sprite2D* SetParameter(DirectX::XMFLOAT4 parameter);
+	Vector2 GetTextureSize() const;
 };

@@ -4,16 +4,13 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/15
-*	@updated : 2026/11/25
+*	@updated : 2026/12/07
 *============================================================*/
 #include "Scene.h"
 #include "DeviceManager.h"
 #include "BufferManager.h"
 #include "D3D11Config.h"
-#include "Renderer.h"
-#include "GameObject.h"
 #include "Camera.h"
-#include <array>
 #include <algorithm>
 
 void Scene::Finalize()
@@ -47,13 +44,57 @@ void Scene::Draw() const
 {
 	D3D11::DeviceManager::getInstance().SetSamplerState(D3D11::RenderState::Sampler::Anisotropic);
 
-	// カメラ取得
-	Camera* camera = GetGameObject<Camera>();
-
 	// レイヤー別の描画キューを作成
-	constexpr size_t LAYER = static_cast<size_t>(Layer::Count);
-	std::array<std::vector<GameObject*>, LAYER> layerQueue{};
+	LayerQueue layerQueue{};
 
+	// オブジェクトを収集してソート
+	collectObjects(layerQueue);
+	sort(layerQueue);
+
+	// ライトをセット
+	D3D11::BufferManager::getInstance().SetLight(mLight);
+
+	// レイヤー順に描画
+	drawObjects(layerQueue, false);
+	drawObjects(layerQueue, true);
+}
+
+void Scene::drawObjects(const LayerQueue& layerQueue, const bool& ui) const
+{
+	auto& dm = D3D11::DeviceManager::getInstance();
+
+	// ライトをセット
+	D3D11::BufferManager::getInstance().SetLight(mLight);
+
+	// レイヤー順に描画
+	for (size_t layer = 0; layer < LAYER; layer++) {
+		// フラグがオンならUIだけを、オフならUI以外を描画
+		if ((layer == static_cast<size_t>(Layer::UI)) != ui) {
+			continue;
+		}
+
+		// レイヤー別の深度ステート
+		if (layer == static_cast<size_t>(Layer::World)) {
+			dm.SetDepthStencilState(D3D11::RenderState::Depth::Enable);
+		}
+		else if (layer == static_cast<size_t>(Layer::Alpha)) {
+			dm.SetDepthStencilState(D3D11::RenderState::Depth::TestOnly);
+		}
+		else if (layer == static_cast<size_t>(Layer::UI)) {
+			dm.SetDepthStencilState(D3D11::RenderState::Depth::Disable);
+		}
+
+		for (auto* obj : layerQueue[layer]) {
+			obj->Draw();
+		}
+
+		// 深度ステートを有効に戻す
+		dm.SetDepthStencilState(D3D11::RenderState::Depth::Enable);
+	}
+}
+
+void Scene::collectObjects(LayerQueue& layerQueue) const
+{
 	// レイヤー別にオブジェクトを詰める
 	for (const auto& obj : _mGameObjects) {
 		if (auto* renderer = obj->GetComponent<Renderer>()) {
@@ -61,9 +102,13 @@ void Scene::Draw() const
 			layerQueue[layer].push_back(obj.get());
 		}
 	}
-	
+}
+
+void Scene::sort(LayerQueue& layerQueue) const
+{
 	// Zソート処理
 	// 2Dオブジェクトには適用しない
+	auto camera = GetGameObject<Camera>();
 	if (camera) {
 		Vector3 forward = camera->GetForward();
 		Vector3 position = camera->GetTransform().GetPosition();
@@ -80,35 +125,12 @@ void Scene::Draw() const
 			std::stable_sort(layerQueue[layer].begin(), layerQueue[layer].end(),
 				[](GameObject* a, GameObject* b) {
 					return a->GetComponent<Renderer>()->GetSortKey().Zdepth >
-						b->GetComponent<Renderer>()->GetSortKey().Zdepth;});
+						b->GetComponent<Renderer>()->GetSortKey().Zdepth; });
 		}
 
 		// カメラ行列セット
 		camera->CalcProjection();
 		camera->SetMatrix();
-	}
-
-	// ライトをセット
-	D3D11::BufferManager::getInstance().SetLight(mLight);
-
-	// レイヤー順に描画
-	for (size_t layer = 0; layer < LAYER; layer++) {
-		if (layer == static_cast<size_t>(Layer::World)) {
-			D3D11::DeviceManager::getInstance().SetDepthStencilState(D3D11::RenderState::Depth::Enable);
-		}
-		else if(layer == static_cast<size_t>(Layer::Alpha)) {
-			D3D11::DeviceManager::getInstance().SetDepthStencilState(D3D11::RenderState::Depth::TestOnly);
-		}
-		else if (layer == static_cast<size_t>(Layer::UI)) {
-			D3D11::DeviceManager::getInstance().SetDepthStencilState(D3D11::RenderState::Depth::Disable);
-		}
-
-		for (auto* obj : layerQueue[layer]) {
-			obj->Draw();
-		}
-
-		// 深度ステートを有効に戻す
-		D3D11::DeviceManager::getInstance().SetDepthStencilState(D3D11::RenderState::Depth::Enable);
 	}
 }
 

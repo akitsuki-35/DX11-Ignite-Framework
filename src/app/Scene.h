@@ -4,12 +4,14 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2025/09/17
-*	@updated : 2026/11/25
+*	@updated : 2026/12/07
 *============================================================*/
 #pragma once
 
 #include "GameObject.h"
 #include "Elements.h"
+#include "Renderer.h"
+#include <array>
 #include <list>
 #include <vector>
 #include <memory>
@@ -25,9 +27,11 @@ protected:
 	static inline std::list<std::unique_ptr<GameObject>> _mGameObjects{};
 
 	// ポーズ・ヒットストップフラグ
-	// シーンによってマネージャーオブジェクトのクラスが異なるので、マネージャー側からフラグを切り替える
 	static inline bool mPause{ false };
 	static inline bool mHitStop{ false };
+
+	// トランジション中フラグ
+	bool mTransitionWait{ false };
 
 	// ライト
 	static inline Element::LIGHT mLight{};
@@ -35,6 +39,11 @@ protected:
 	// 風
 	static inline Element::WIND mWind{};
 	static inline bool mWindEnable{ true };
+
+protected:
+	// レイヤー別のキュー
+	static constexpr size_t LAYER{ static_cast<size_t>(Layer::Count) };
+	using LayerQueue = std::array<std::vector<GameObject*>, LAYER>;
 
 public:
 	virtual ~Scene() = default;
@@ -44,6 +53,17 @@ public:
 	virtual void Update(double deltaTime);
 	virtual void Draw() const;
 
+protected:
+	// UIとUI以外を区別する描画
+	void drawObjects(const LayerQueue& layerQueue, const bool& ui = false) const;
+
+	// オブジェクト収集
+	void collectObjects(LayerQueue& layerQueue) const;
+
+	// 収集したオブジェクトをソート
+	void sort(LayerQueue& layerQueue) const;
+
+public:
 #ifndef NDEBUG
 	// デバッグ用
 	virtual void Debug();

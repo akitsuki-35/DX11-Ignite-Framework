@@ -4,10 +4,11 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/09/23
-*	@updated : 2026/09/23
+*	@updated : 2026/12/06
 *============================================================*/
 #include "Sprite2D.h"
 #include "UIRenderer.h"
+#include "Texture.h"
 #include "Config.h"
 
 void Sprite2D::Initialize()
@@ -54,4 +55,10 @@ Sprite2D* Sprite2D::SetParameter(DirectX::XMFLOAT4 parameter)
 {
 	_mRenderer->SetParameter(parameter);
 	return this;
+}
+
+Vector2 Sprite2D::GetTextureSize() const
+{
+	return Vector2(static_cast<float>(_mRenderer->GetTexture()->GetWidth()),
+		static_cast<float>(_mRenderer->GetTexture()->GetHeight()));
 }
