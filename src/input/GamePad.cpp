@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/10/07
-*	@updated : 2026/10/15
+*	@updated : 2026/12/08
 *============================================================*/
 #include "GamePad.h"
 
@@ -196,4 +196,68 @@ float GamePad::GetRightTrigger(int index)
 
 	// 正規化してreturn
 	return static_cast<float>(rawT) / 255.0f;
+}
+
+bool GamePad::IsAnyPressed(bool analogEnable, int index)
+{
+	if (!IsConnected(index)) {
+		return false;
+	}
+
+	const auto& pad = mGamePads[index].PadState.Gamepad;
+
+	// デジタル入力
+	if (pad.wButtons != 0) {
+		return true;
+	}
+
+	// アナログ入力
+	if (analogEnable) {
+		// スティック
+		if (GetLeftAxisX(index) != 0.0f || GetLeftAxisY(index) != 0.0f ||
+			GetRightAxisX(index) != 0.0f || GetRightAxisY(index) != 0.0f) {
+			return true;
+		}
+
+		// トリガー
+		if (GetLeftTrigger(index) != 0.0f || GetRightTrigger(index) != 0.0f) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+bool GamePad::IsAnyTriggered(bool analogEnable, int index)
+{
+	if (!IsConnected(index)) {
+		return false;
+	}
+
+	const auto& current = mGamePads[index].PadState.Gamepad;
+	const auto& old = mGamePads[index].OldPadState.Gamepad;
+
+	// デジタル入力
+	if ((current.wButtons & ~old.wButtons) != 0) {
+		return true;
+	}
+
+	// アナログ入力
+	if (analogEnable) {
+		// スティック
+		if ((abs(current.sThumbLX) >= XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE && abs(old.sThumbLX) < XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE) ||
+			(abs(current.sThumbLY) >= XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE && abs(old.sThumbLY) < XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE) ||
+			(abs(current.sThumbRX) >= XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE && abs(old.sThumbRX) < XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE) ||
+			(abs(current.sThumbRY) >= XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE && abs(old.sThumbRY) < XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE)) {
+			return true;
+		}
+
+		// トリガー
+		if ((current.bLeftTrigger >= XINPUT_GAMEPAD_TRIGGER_THRESHOLD && old.bLeftTrigger < XINPUT_GAMEPAD_TRIGGER_THRESHOLD) ||
+			(current.bRightTrigger >= XINPUT_GAMEPAD_TRIGGER_THRESHOLD && old.bRightTrigger < XINPUT_GAMEPAD_TRIGGER_THRESHOLD)) {
+			return true;
+		}
+	}
+
+	return false;
 }

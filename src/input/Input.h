@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/10/07
-*	@updated : 2026/10/07
+*	@updated : 2026/12/08
 *============================================================*/
 #pragma once
 
@@ -69,4 +69,8 @@ public:
 
 	// アプリケーション側からバインドを書き換える
 	static void SetKeyMap(InputKey input, KEY key, BUTTON button);
+
+	// 任意ボタン入力
+	static bool IsAnyPressed(bool analogEnable = false, int index = 0);
+	static bool IsAnyTriggered(bool analogEnable = false, int index = 0);
 };

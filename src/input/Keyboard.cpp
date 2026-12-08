@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/10/07
-*	@updated : 2026/10/07
+*	@updated : 2026/12/08
 *============================================================*/
 #include "Keyboard.h"
 
@@ -52,6 +52,41 @@ bool Keyboard::IsReleaseed(KEY keyCode)
 	for (KeyCode key : keyCode.keys) {
 		if (((mOldKeyState[static_cast<BYTE>(key)] & 0x80) && 
 			!(mKeyState[static_cast<BYTE>(key)] & 0x80))) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+bool Keyboard::IsAnyPressed()
+{
+	// いずれかのキーが押されている
+	for (int i = 0; i < 256; i++) {
+		// 未定義・予約済みのキーコードを除外
+		if (i >= 0xE8) {
+			continue;
+		}
+
+		if ((mKeyState[i] & 0x80) != 0) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+bool Keyboard::IsAnyTriggered()
+{
+	// いずれかのキーが押された瞬間
+	for (int i = 0; i < 256; i++) {
+		// 未定義・予約済みのキーコードを除外
+		if (i >= 0xE8) {
+			continue;
+		}
+
+		if ((mKeyState[i] & 0x80) &&
+			!(mOldKeyState[i] & 0x80)) {
 			return true;
 		}
 	}
