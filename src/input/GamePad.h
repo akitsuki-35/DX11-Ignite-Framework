@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/10/07
-*	@updated : 2026/10/15
+*	@updated : 2026/12/08
 *============================================================*/
 #pragma once
 
@@ -108,4 +108,9 @@ public:
 	// トリガー入力
 	static float GetLeftTrigger(int index = 0);
 	static float GetRightTrigger(int index = 0);
+
+	// 任意ボタン入力
+	// アナログ入力有無を指定可能
+	static bool IsAnyPressed(bool analogEnable = false, int index = 0);
+	static bool IsAnyTriggered(bool analogEnable = false, int index = 0);
 };

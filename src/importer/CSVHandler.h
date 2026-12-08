@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/21
-*	@updated : 2026/11/25
+*	@updated : 2026/12/08
 *============================================================*/
 #pragma once
 
@@ -14,6 +14,7 @@
 #include <vector>
 #include <tuple>
 #include <type_traits>
+#include <utility>
 #include <DirectXMath.h>
 
 /*============================================================
@@ -60,18 +61,16 @@ public:
 		// 読み込み失敗時の部分的な変更を防止する
 		T temp{};
 
-		// メンバ数取得
-		auto members = temp.Members();
-		using MembersType = std::remove_reference_t<decltype(members)>;
-		constexpr size_t memberCount = std::tuple_size_v<MembersType>;
+		// 読み込み位置
+		size_t index = 0;
 
-		// CSVファイルの行数と構造体のメンバ数が一致するか判定
-		if (data.size() != memberCount) {
+		// データ読み込み
+		if (!ReadDesc(data, index, temp)) {
 			return false;
 		}
 
-		// データ読み込み
-		if (!ReadDesc(data, members)) {
+		// CSVの行数と読み込んだメンバ数を比較
+		if (index != data.size()) {
 			return false;
 		}
 
@@ -82,18 +81,33 @@ public:
 	}
 
 	// 構造体メンバ読み込み
-	// 行数の文だけ再帰的に呼び出す
-	template<size_t Index = 0, class Tuple>
-	static bool ReadDesc(const Data& data, Tuple& members) {
-		if constexpr (Index == std::tuple_size_v<Tuple>) {
-			return true;
+	template<class T>
+	static bool ReadDesc(const Data& data, size_t& index, T& desc) {
+		auto members = desc.Members();
+
+		bool result = true;
+
+		std::apply([&](auto&... member) {
+			((result = result && ReadMember(data, index, member)), ...);
+			}, members);
+
+		return result;
+	}
+
+	// メンバ単位の読み込み
+	template<class T>
+	static bool ReadMember(const Data& data, size_t& index, T& value) {
+		if constexpr (HasMembers<T>::value) {
+			// ネスト構造体
+			return ReadDesc(data, index, value);
 		}
 		else {
-			if (!Read(data[Index], std::get<Index>(members))) {
+			// 通常のメンバ
+			if (index >= data.size()) {
 				return false;
 			}
 
-			return ReadDesc<Index + 1>(data, members);
+			return Read(data[index++], value);
 		}
 	}
 
@@ -254,4 +268,12 @@ public:
 private:
 	// 空白のトリム
 	static std::string trim(const std::string& str);
+
+	// Members()を持つ構造体を判定（構造体ネスト対応）
+	template<class T, class = void>
+	struct HasMembers : std::false_type {};
+
+	template<class T>
+	struct HasMembers<T, std::void_t<decltype(std::declval<T&>().Members())>>
+		: std::true_type {};
 };

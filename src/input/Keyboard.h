@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/10/07
-*	@updated : 2026/10/07
+*	@updated : 2026/12/08
 *============================================================*/
 #pragma once
 
@@ -177,4 +177,10 @@ public:
 
 	// キーが離された？
 	static bool IsReleaseed(KEY keyCode);
+
+	// いずれかのキーが押されている？
+	static bool IsAnyPressed();
+
+	// いずれかのキーが押された瞬間？
+	static bool IsAnyTriggered();
 };

@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/10/07
-*	@updated : 2026/10/09
+*	@updated : 2026/11/08
 *============================================================*/
 #include "Input.h"
 
@@ -149,4 +149,14 @@ void Input::SetKeyMap(InputKey input, KEY key, BUTTON padButton)
 	// キーマップ書き換え
 	mKeyMap[input].Key = key;
 	mKeyMap[input].Button = padButton;
+}
+
+bool Input::IsAnyPressed(bool analogEnable, int index)
+{
+	return Keyboard::IsAnyPressed() || GamePad::IsAnyPressed(analogEnable, index);
+}
+
+bool Input::IsAnyTriggered(bool analogEnable, int index)
+{
+	return Keyboard::IsAnyTriggered() || GamePad::IsAnyTriggered(analogEnable, index);
 }
