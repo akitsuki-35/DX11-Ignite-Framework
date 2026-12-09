@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/21
-*	@updated : 2026/12/08
+*	@updated : 2026/12/09
 *============================================================*/
 #pragma once
 
@@ -135,6 +135,21 @@ public:
 			value = GetDouble(row, 1);
 		}
 
+		// bool
+		else if constexpr (std::is_same_v<T, bool>) {
+			if (row.size() < 2) return false;
+
+			if (row[1] == "true" || row[1] == "TRUE" || row[1] == "1") {
+				value = true;
+			}
+			else if (row[1] == "false" || row[1] == "FALSE" || row[1] == "0") {
+				value = false;
+			}
+			else {
+				return false;
+			}
+		}
+
 		// Vector2
 		else if constexpr (std::is_same_v<T, Vector2>) {
 			if (row.size() < 3) return false;
@@ -225,6 +240,26 @@ public:
 				value.push_back(GetDouble(row, i));
 			}
 		}
+
+		// vector<dool>
+		else if constexpr (std::is_same_v<T, std::vector<bool>>) {
+			value.clear();
+
+			for (size_t i = 1; i < row.size(); i++) {
+				if (row[i].empty()) {
+					continue;
+				}
+
+				if (row[i] == "true" || row[i] == "TRUE" || row[i] == "1") {
+					value.push_back(true);
+				}
+				else if (row[i] == "false" || row[i] == "FALSE" || row[i] == "0") {
+					value.push_back(false);
+				}
+			}
+
+			return true;
+			}
 
 		// vector<Vector2>
 		else if constexpr (std::is_same_v<T, std::vector<Vector2>>) {
