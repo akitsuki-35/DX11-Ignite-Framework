@@ -92,6 +92,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)src\resource\texture\WICTextureLoader11.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)src\utility\EasingUtility.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)src\utility\FileUtility.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\utility\NoiseUtility.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)src\utility\StringUtility.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)src\utility\TimeUtility.cpp" />
   </ItemGroup>
@@ -184,6 +185,7 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)src\resource\texture\WICTextureLoader11.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\utility\EasingUtility.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\utility\FileUtility.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\utility\NoiseUtility.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\utility\StringUtility.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\utility\TimeUtility.h" />
   </ItemGroup>

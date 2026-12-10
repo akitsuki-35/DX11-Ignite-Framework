@@ -51,6 +51,12 @@ Sprite2D* Sprite2D::LoadShader(std::string name)
 	return this;
 }
 
+Sprite2D* Sprite2D::SetAlpha(const float& alpha)
+{
+	_mRenderer->SetAlpha(alpha);
+	return this;
+}
+
 Sprite2D* Sprite2D::SetParameter(DirectX::XMFLOAT4 parameter)
 {
 	_mRenderer->SetParameter(parameter);

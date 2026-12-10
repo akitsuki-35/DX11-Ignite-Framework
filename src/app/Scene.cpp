@@ -42,10 +42,33 @@ void Scene::Update(double deltaTime)
 
 void Scene::Draw() const
 {
-	D3D11::DeviceManager::getInstance().SetSamplerState(D3D11::RenderState::Sampler::Anisotropic);
-
-	// レイヤー別の描画キューを作成
+	// 初期処理
 	LayerQueue layerQueue{};
+	drawBegin(layerQueue);
+
+	// レイヤー順に描画
+	drawObjects(layerQueue, false);
+	drawObjects(layerQueue, true);
+}
+
+void Scene::Draw(const bool& ui) const
+{
+	// 初期処理
+	LayerQueue layerQueue{};
+	drawBegin(layerQueue);
+
+	// 描画
+	if (!ui) {
+		drawObjects(layerQueue, false);
+	}
+	else {
+		drawObjects(layerQueue, true);
+	}
+}
+
+void Scene::drawBegin(Scene::LayerQueue& layerQueue) const
+{
+	D3D11::DeviceManager::getInstance().SetSamplerState(D3D11::RenderState::Sampler::Anisotropic);
 
 	// オブジェクトを収集してソート
 	collectObjects(layerQueue);
@@ -53,10 +76,6 @@ void Scene::Draw() const
 
 	// ライトをセット
 	D3D11::BufferManager::getInstance().SetLight(mLight);
-
-	// レイヤー順に描画
-	drawObjects(layerQueue, false);
-	drawObjects(layerQueue, true);
 }
 
 void Scene::drawObjects(const LayerQueue& layerQueue, const bool& ui) const
