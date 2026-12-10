@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 *	@updated : 2026/11/11
-* 　@date	 : 2026/11/25
+* 　@date	 : 2026/12/10
 *============================================================*/
 #include "Collider.h"
 #include "Animator.h"
@@ -33,7 +33,7 @@ void Collider::Update(double /*deltaTime*/)
 
 #ifndef NDEBUG
     if (_mDebug) {
-        _mDebug->SetOffset(getWorldCenter() - _mOwner->GetPosition() - mCenter);
+        _mDebug->SetOffset(GetWorldCenter() - _mOwner->GetPosition() - mCenter);
     }
 #endif
 }
@@ -43,8 +43,8 @@ bool Collider::IsHit(const Collider& other) const
     if (!mEnable) return false;
 
     // 自身と相手の中心位置をワールド座標で取得
-    const Vector3 thisCenter = getWorldCenter();
-    const Vector3 otherCenter = other.getWorldCenter();
+    const Vector3 thisCenter = GetWorldCenter();
+    const Vector3 otherCenter = other.GetWorldCenter();
 
     // 自身と相手のサイズの半分を取得（中心～端のサイズにする）
     const Vector3 thisHalfSize = mSize * 0.5f;
@@ -67,8 +67,8 @@ Vector3 Collider::GetPushBack(const Collider& other) const
 {
     if (!mEnable) return Vector3{};
 
-    const Vector3 thisCenter = getWorldCenter();
-    const Vector3 otherCenter = other.getWorldCenter();
+    const Vector3 thisCenter = GetWorldCenter();
+    const Vector3 otherCenter = other.GetWorldCenter();
 
     const Vector3 thisHalfSize = mSize * 0.5f;
     const Vector3 otherHalfSize = other.mSize * 0.5f;
@@ -143,7 +143,7 @@ Collider* Collider::SetRootNode(const std::string& name)
     return this;
 }
 
-Vector3 Collider::getWorldCenter() const
+Vector3 Collider::GetWorldCenter() const
 {
     // 追従ノードなし
     if (!_mAnimator || mRootNode.empty()) {
@@ -162,7 +162,7 @@ Vector3 Collider::getWorldCenter() const
     DirectX::XMVECTOR nodePos = DirectX::XMVectorSet(nodeMatrix->_41, nodeMatrix->_42, 
         nodeMatrix->_43, 1.0f);
 
-    // +オブジェクトのワールド行列でワールド座標に変換
+    // オブジェクトのワールド行列でワールド座標に変換
     nodePos = DirectX::XMVector3TransformCoord(nodePos, _mOwner->GetTransform().GetWorldMatrix());
 
     DirectX::XMFLOAT3 worldPos{};

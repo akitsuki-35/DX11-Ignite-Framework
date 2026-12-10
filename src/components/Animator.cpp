@@ -102,6 +102,15 @@ void Animator::Set(const std::string& keyName, const bool& isLoop, const double&
     }
 }
 
+double Animator::GetDuration() const
+{
+    if (!mCurrent._Animation) {
+        return 0.0;
+    }
+
+    return mCurrent._Animation->GetDuration();
+}
+
 bool Animator::IsPlaying(std::string keyName) const
 {
     if (mCurrent.Name == keyName || mNext.Name == keyName) {

@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/07
-*	@updated : 2026/11/25
+*	@updated : 2026/12/10
 *============================================================*/
 #pragma once
 
@@ -92,6 +92,9 @@ public:
     // 経過時間取得
     double GetTime() const { return mCurrent.ElapsedTime; }
 
+    // 現在アニメーションの総フレーム数を取得
+    double GetDuration() const;
+
     // 指定アニメーションが再生中か？
     bool IsPlaying(std::string keyName) const;
 
@@ -110,6 +113,9 @@ public:
 
     // 指定ノードのグローバル行列取得
     const DirectX::XMFLOAT4X4* GetNodeGlobalMatrix(const std::string& nodeName) const;
+
+    // アニメーション取得
+    Animation* GetCurrentAnim() const { return mCurrent._Animation; }
 
 private:
     // 単一アニメーションの更新

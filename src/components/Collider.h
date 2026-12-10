@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 *	@updated : 2026/11/11
-* 　@date	 : 2026/11/25
+* 　@date	 : 2026/12/10
 *============================================================*/
 #pragma once
 
@@ -76,9 +76,8 @@ public:
     // 追従ノードをセット
     Collider* SetRootNode(const std::string& name);
 
-private:
     // ワールド座標上の中心座標取得
-    Vector3 getWorldCenter() const;
+    Vector3 GetWorldCenter() const;
 
 
 #ifndef NDEBUG
