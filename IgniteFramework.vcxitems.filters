@@ -348,6 +348,9 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)src\debug\DebugRenderer.h">
       <Filter>debug</Filter>
     </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\utility\NoiseUtility.h">
+      <Filter>utility</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)src\utility\FileUtility.cpp">
@@ -580,6 +583,9 @@
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)src\debug\DebugRenderer.cpp">
       <Filter>debug</Filter>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\utility\NoiseUtility.cpp">
+      <Filter>utility</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

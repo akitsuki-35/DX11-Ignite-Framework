@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2025/09/17
-*	@updated : 2026/12/07
+*	@updated : 2026/12/10
 *============================================================*/
 #pragma once
 
@@ -54,6 +54,12 @@ public:
 	virtual void Draw() const;
 
 protected:
+	void Draw(const bool& ui) const;
+
+private:
+	// 描画前処理
+	void drawBegin(LayerQueue& layerQueue) const;
+
 	// UIとUI以外を区別する描画
 	void drawObjects(const LayerQueue& layerQueue, const bool& ui = false) const;
 

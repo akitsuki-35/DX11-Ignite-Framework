@@ -35,6 +35,8 @@ public:
 
 	Sprite2D* LoadTexture(const char* fileName);
 	Sprite2D* LoadShader(std::string name);
+
+	Sprite2D* SetAlpha(const float& alpha);
 	Sprite2D* SetParameter(DirectX::XMFLOAT4 parameter);
 	Vector2 GetTextureSize() const;
 };
