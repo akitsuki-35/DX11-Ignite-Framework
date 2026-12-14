@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/07
-*	@updated : 2026/11/25
+*	@updated : 2026/12/13
 *============================================================*/
 #include "Animator.h"
 #include "Model.h"
@@ -67,9 +67,20 @@ Animator* Animator::Load(std::string keyName, const char* fileName, const bool& 
     return this;
 }
 
-void Animator::Set(const std::string& keyName, const bool& isLoop, const double& duration)
+void Animator::Set(const std::string& keyName, const bool& isLoop, const double& duration, bool restart)
 {
     if (mNext.Name == keyName) {
+        // アニメーションの再生状態をリセット
+        if (restart) {
+            mNext.ElapsedTime = 0.0;
+            mCurrent = mNext;
+            mCurrent.ElapsedTime = 0.0;
+            mCurrent.IsLoop = isLoop;
+            mNext.IsLoop = isLoop;
+            mBlendTime = 0.0;
+            mBlendDuration = 0.0;
+        }
+
         return;
     }
 

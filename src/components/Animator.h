@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/07
-*	@updated : 2026/12/10
+*	@updated : 2026/12/13
 *============================================================*/
 #pragma once
 
@@ -87,7 +87,7 @@ public:
     Animator* Load(std::string keyName, const char* fileName, const bool& isSet = false);
 
     // アニメーションをセット
-    void Set(const std::string& keyName, const bool& isLoop = true, const double& duration = 0.25);
+    void Set(const std::string& keyName, const bool& isLoop = true, const double& duration = 0.25, bool restart = false);
 
     // 経過時間取得
     double GetTime() const { return mCurrent.ElapsedTime; }
