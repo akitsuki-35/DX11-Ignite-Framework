@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/09/08
-*	@updated : 2026/09/08
+*	@updated : 2026/12/15
 *============================================================*/
 #include "Timer.h"
 #include "SystemTimer.h"
@@ -29,12 +29,16 @@ void Timer::Update(double deltaTime)
 	}
 }
 
-void Timer::Start(double time)
+void Timer::Start(double time, bool overwrite)
 {
+	if (mEnable && !overwrite) {
+		return;
+	}
+
 	// 引数ありの場合は引数の時間をセットしてタイマー開始
 	// 引数なしの場合はそのままタイマー開始
 	if (time != 0) {
-		Set(time);
+		Set(time, overwrite);
 	}
 
 	mEnable = true;
@@ -52,4 +56,13 @@ void Timer::Reset(bool isEnable)
 	else {
 		mEnable = false;
 	}
+}
+
+void Timer::Set(double time, bool overwrite)
+{
+	if (mEnable && !overwrite) {
+		return;
+	}
+
+	mCurrentTime = mMaxTime = time;
 }

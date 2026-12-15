@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/01
-*	@updated : 2026/11/05
+*	@updated : 2026/12/15
 *============================================================*/
 #include "ModelRenderer.h"
 #include "Animator.h"
@@ -75,6 +75,11 @@ void ModelRenderer::Draw() const
         {
             Element::MATERIAL material{};
             material.Diffuse = _mModel->mMaterials[subset.MaterialIndex].Material.Diffuse;
+
+            material.Diffuse.x *= mColor.x;
+            material.Diffuse.y *= mColor.y;
+            material.Diffuse.z *= mColor.z;
+            material.Diffuse.w *= mColor.w;
 
             if (mTextures.Albedo || _mModel->mMaterials[subset.MaterialIndex].Material.TextureEnable) {
                 // 埋め込みテクスチャまたは外部テクスチャが存在
