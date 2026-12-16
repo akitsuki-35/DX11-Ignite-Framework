@@ -69,18 +69,21 @@ Animator* Animator::Load(std::string keyName, const char* fileName, const bool& 
 
 void Animator::Set(const std::string& keyName, const bool& isLoop, const double& duration, bool restart, const double& playSpeed)
 {
-    if (mNext.Name == keyName) {
-        // アニメーションの再生状態をリセット
-        if (restart) {
-            mCurrent = mNext;
-            mCurrent.ElapsedTime = 0.0;
-            mCurrent.PlaySpeed = playSpeed;
-            mCurrent.IsLoop = isLoop;
-            mBlendTime = 0.0;
-            mBlendDuration = 0.0;
-        }
-
+    if (mNext.Name == keyName && !restart) {
         return;
+    }
+
+    // アニメーションの再生状態をリセット
+    if (restart) {
+        mCurrent = mNext;
+        mCurrent.ElapsedTime = 0.0;
+        mCurrent.PlaySpeed = playSpeed;
+        mCurrent.IsLoop = isLoop;
+
+        mNext = mCurrent;
+
+        mBlendTime = 0.0;
+        mBlendDuration = 0.0;
     }
 
     // Current, 現Next, 次Nextが全て異なるなら現NextをCurrentに押し出す
