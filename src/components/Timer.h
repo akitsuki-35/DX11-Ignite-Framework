@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/09/08
-*	@updated : 2026/09/16
+*	@updated : 2026/12/15
 *============================================================*/
 #pragma once
 
@@ -36,7 +36,7 @@ public:
 	void Update(double deltaTime) override;
 
 	// タイマースタート
-	void Start(double time = 0);
+	void Start(double time = 0, bool overwrite = true);
 
 	// タイマーリセット
 	void Reset(bool isEnable = false);
@@ -46,7 +46,7 @@ public:
 
 	// タイマーセット
 	// セットだけしてスタートはさせない場合に使う
-	void Set(double time) { mCurrentTime = mMaxTime = time; }
+	void Set(double time, bool overwrite = true);
 
 	// ゲッター
 	double GetTime() const { return mCurrentTime; }

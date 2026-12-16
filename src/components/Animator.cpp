@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/07
-*	@updated : 2026/11/25
+*	@updated : 2026/12/16
 *============================================================*/
 #include "Animator.h"
 #include "Model.h"
@@ -67,10 +67,23 @@ Animator* Animator::Load(std::string keyName, const char* fileName, const bool& 
     return this;
 }
 
-void Animator::Set(const std::string& keyName, const bool& isLoop, const double& duration)
+void Animator::Set(const std::string& keyName, const bool& isLoop, const double& duration, bool restart, const double& playSpeed)
 {
-    if (mNext.Name == keyName) {
+    if (mNext.Name == keyName && !restart) {
         return;
+    }
+
+    // アニメーションの再生状態をリセット
+    if (restart) {
+        mCurrent = mNext;
+        mCurrent.ElapsedTime = 0.0;
+        mCurrent.PlaySpeed = playSpeed;
+        mCurrent.IsLoop = isLoop;
+
+        mNext = mCurrent;
+
+        mBlendTime = 0.0;
+        mBlendDuration = 0.0;
     }
 
     // Current, 現Next, 次Nextが全て異なるなら現NextをCurrentに押し出す
@@ -91,6 +104,7 @@ void Animator::Set(const std::string& keyName, const bool& isLoop, const double&
     mNext._Animation = animation;
     mNext.Name = keyName;
     mNext.ElapsedTime = 0.0;
+    mNext.PlaySpeed = playSpeed;
     mNext.IsLoop = isLoop;
 
     // Currentが存在する場合はアニメーションブレンド処理
@@ -172,7 +186,7 @@ void Animator::updateCurrent(double deltaTime)
     mSkeleton.Update();
 
     // 経過時間更新
-    mCurrent.ElapsedTime += deltaTime * mCurrent._Animation->GetTicksPerSecond();
+    mCurrent.ElapsedTime += (deltaTime * mCurrent._Animation->GetTicksPerSecond()) * mCurrent.PlaySpeed;
 
     looping(mCurrent);
 }

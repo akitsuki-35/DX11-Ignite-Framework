@@ -18,7 +18,9 @@ void Keyboard::Update()
 {
 	memcpy(mOldKeyState, mKeyState, 256);
 
-	(void)GetKeyboardState(mKeyState);
+	if (!GetKeyboardState(mKeyState)) {
+		memset(mKeyState, 0, 256);
+	}
 }
 
 bool Keyboard::IsPressed(KEY keyCode)
@@ -79,14 +81,13 @@ bool Keyboard::IsAnyPressed()
 bool Keyboard::IsAnyTriggered()
 {
 	// いずれかのキーが押された瞬間
-	for (int i = 0; i < 256; i++) {
+	for (int i = 0x30; i <= 0x5A; i++) {
 		// 未定義・予約済みのキーコードを除外
 		if (i >= 0xE8) {
 			continue;
 		}
 
-		if ((mKeyState[i] & 0x80) &&
-			!(mOldKeyState[i] & 0x80)) {
+		if ((mKeyState[i] & 0x80) && !(mOldKeyState[i] & 0x80)) {
 			return true;
 		}
 	}

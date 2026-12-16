@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/03/29
-*	@updated : 2026/09/16
+*	@updated : 2026/12/15
 *============================================================*/
 #include "Transition.h"
 #include <cassert>
@@ -54,7 +54,7 @@ void Transition::Update(double deltaTime)
 	// 透明度更新
 	XMFLOAT4 color = _mRenderer->GetColor();
 	color.w = mFadeIn ? alpha : 1.0f - alpha;
-	_mRenderer->SetColor({ color });
+	_mRenderer->SetColor(color);
 
 	_mTimer->Update(deltaTime);
 }
