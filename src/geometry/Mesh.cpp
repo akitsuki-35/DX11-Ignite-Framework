@@ -56,7 +56,7 @@ bool Mesh::CreatePlane(MeshType::Plane::Pivot pivot, MeshType::Plane::Axis axis,
 	D3D11::DeviceManager::getInstance().GetDevice()->CreateBuffer(&indexDesc, &indexData, _mIndexBuffer.GetAddressOf());
 	assert(_mIndexBuffer);
 
-	mVertexCount = static_cast<uint8_t>(data.Vertices.size());
+	mVertexCount = static_cast<uint32_t>(data.Vertices.size());
 	mIndexCount = static_cast<uint32_t>(data.Indices.size());
 	mIndexed = true;
 
@@ -111,6 +111,54 @@ bool Mesh::CreateUnevenness(const MeshType::Unevenness::DESC& desc)
 	return true;
 }
 
+bool Mesh::CreateRing(const MeshType::Ring::DESC& desc)
+{
+	reset();
+	mType = Type::Ring;
+
+	MeshType::Ring::DATA data = MeshType::Ring::Create(desc);
+
+	if (data.Vertices.empty() || data.Indices.empty()) {
+		return false;
+	}
+
+	D3D11_BUFFER_DESC vertexDesc{};
+	vertexDesc.Usage = D3D11_USAGE_DEFAULT;
+	vertexDesc.ByteWidth = sizeof(Element::VERTEX3D) * static_cast<UINT>(data.Vertices.size());
+	vertexDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+
+	D3D11_SUBRESOURCE_DATA vertexData{};
+	vertexData.pSysMem = data.Vertices.data();
+
+	HRESULT hr = D3D11::DeviceManager::getInstance().GetDevice()->CreateBuffer(&vertexDesc, &vertexData, _mVertexBuffer.GetAddressOf());
+
+	if (FAILED(hr)) {
+		reset();
+		return false;
+	}
+
+	D3D11_BUFFER_DESC indexDesc{};
+	indexDesc.Usage = D3D11_USAGE_DEFAULT;
+	indexDesc.ByteWidth = sizeof(uint32_t) * static_cast<UINT>(data.Indices.size());
+	indexDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
+
+	D3D11_SUBRESOURCE_DATA indexData{};
+	indexData.pSysMem = data.Indices.data();
+
+	hr = D3D11::DeviceManager::getInstance().GetDevice()->CreateBuffer(&indexDesc, &indexData, _mIndexBuffer.GetAddressOf());
+
+	if (FAILED(hr)) {
+		reset();
+		return false;
+	}
+
+	mVertexCount = static_cast<uint32_t>(data.Vertices.size());
+	mIndexCount = static_cast<uint32_t>(data.Indices.size());
+	mIndexed = true;
+
+	return true;
+}
+
 void Mesh::Bind() const
 {
 	ID3D11Buffer* vertexBuffer = _mVertexBuffer.Get();
@@ -131,6 +179,10 @@ void Mesh::Bind() const
 		break;
 
 	case Type::Unevenness:
+		D3D11::DeviceManager::getInstance().GetContext()->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		break;
+
+	case Type::Ring:
 		D3D11::DeviceManager::getInstance().GetContext()->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		break;
 	}

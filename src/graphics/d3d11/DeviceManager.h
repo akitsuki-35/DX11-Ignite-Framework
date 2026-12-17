@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/07/13
-*	@updated : 2026/11/16
+*	@updated : 2026/12/16
 *============================================================*/
 #pragma once
 
@@ -78,6 +78,7 @@ namespace D3D11 {
 		Microsoft::WRL::ComPtr<ID3D11SamplerState> _mSamplerAnisotropic{};
 		Microsoft::WRL::ComPtr<ID3D11SamplerState> _mSamplerLinear{};
 		Microsoft::WRL::ComPtr<ID3D11SamplerState> _mSamplerPoint{};
+		Microsoft::WRL::ComPtr<ID3D11SamplerState> _mSamplerWrap{};
 
 	public:
 		bool Initialize();

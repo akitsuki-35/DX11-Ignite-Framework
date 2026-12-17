@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/07/26
-*	@updated : 2026/12/06
+*	@updated : 2026/12/16
 *============================================================*/
 #pragma once
 
@@ -99,5 +99,26 @@ namespace MeshType {
 
 		// 指定したXZ座標のYを取得
 		bool GetHeight(const DESC& desc, float x, float z, float& height);
+	}
+
+/*--------------------------------------------------
+	リング
+----------------------------------------------------*/
+	namespace Ring {
+		struct DESC
+		{
+			float Radius{ 20.0f };
+			float Width{ 0.1f };
+			uint32_t Segments{ 64 };
+			DirectX::XMFLOAT4 Diffuse{ 1.0f, 1.0f, 1.0f, 1.0f };
+		};
+
+		struct DATA
+		{
+			std::vector<Element::VERTEX3D> Vertices{};
+			std::vector<uint32_t> Indices{};
+		};
+
+		DATA Create(const DESC& desc);
 	}
 }

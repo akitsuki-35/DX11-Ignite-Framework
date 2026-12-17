@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/13
-*	@updated : 2026/12/07
+*	@updated : 2026/12/16
 *============================================================*/
 #include "Renderer.h"
 #include "Vector3.h"
@@ -93,10 +93,10 @@ Renderer* Renderer::SetColor(const DirectX::XMFLOAT4& color)
 	return this;
 }
 
-Renderer* Renderer::SetAlpha(const float& color)
+Renderer* Renderer::SetAlpha(const float& alpha)
 {
 	// アルファ値設定
-	mColor.w = color;
+	mColor.w = alpha;
 	return this;
 }
 
