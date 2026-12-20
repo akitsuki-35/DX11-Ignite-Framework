@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/07/13
-*	@updated : 2026/11/18
+*	@updated : 2026/12/16
 *============================================================*/
 #include "DeviceManager.h"
 #include "SystemWindow.h"
@@ -280,6 +280,14 @@ bool D3D11::DeviceManager::generateSamplerState()
 	hr = _mDevice->CreateSamplerState(&samplerDesc, &_mSamplerPoint);
 	if (FAILED(hr)) { return false; }
 
+	// Wrap
+	samplerDesc.Filter = D3D11_FILTER_ANISOTROPIC;
+	samplerDesc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
+	samplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
+	samplerDesc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
+	hr = _mDevice->CreateSamplerState(&samplerDesc, &_mSamplerWrap);
+	if (FAILED(hr)) { return false; }
+
 	_mContext->PSSetSamplers(0, 1, _mSamplerAnisotropic.GetAddressOf());
 
 	return true;
@@ -306,6 +314,7 @@ void D3D11::DeviceManager::renderStateRegister()
 	RenderState::Sampler::Anisotropic = _mSamplerAnisotropic.Get();
 	RenderState::Sampler::Linear = _mSamplerLinear.Get();
 	RenderState::Sampler::Point = _mSamplerPoint.Get();
+	RenderState::Sampler::Wrap = _mSamplerWrap.Get();
 }
 
 void D3D11::DeviceManager::SetDepthStencilState(ID3D11DepthStencilState* depthState)

@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/07/24
-*	@updated : 2026/12/06
+*	@updated : 2026/12/16
 *============================================================*/
 #pragma once
 
@@ -25,7 +25,8 @@ class Mesh
 	enum class Type : uint8_t
 	{
 		Plane,
-		Unevenness
+		Unevenness,
+		Ring
 	};
 
 private:
@@ -56,6 +57,9 @@ public:
 
 	// 凹凸地形作成
 	bool CreateUnevenness(const MeshType::Unevenness::DESC& desc);
+
+	// リング作成
+	bool CreateRing(const MeshType::Ring::DESC& desc);
 
 	void Bind() const;
 	void Draw() const;

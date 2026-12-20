@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/15
-*	@updated : 2026/11/09
+*	@updated : 2026/12/16
 *============================================================*/
 #include "Shadow.h"
 #include "SpriteRenderer.h"
@@ -14,12 +14,12 @@ using namespace MeshType;
 
 void Shadow::Initialize()
 {
-	SpriteRenderer* renderer = AddComponent<SpriteRenderer>(this);
+	_mRenderer = AddComponent<SpriteRenderer>(this);
 
-	renderer->GetMesh().CreatePlane(Plane::Pivot::Center, Plane::Axis::XZ);
+	_mRenderer->GetMesh().CreatePlane(Plane::Pivot::Center, Plane::Axis::XZ);
 	mTransform.SetScale({ 3.0f, 3.0f, 3.0f });
 
-	renderer->LoadTexture("assets\\textures\\shadow.png")->LoadShader("Unlit")->SetLayer(Layer::Alpha)->SetBlendState(Blend::Multiply);
+	_mRenderer->LoadTexture("assets\\textures\\shadow.png")->LoadShader("Unlit")->SetLayer(Layer::Alpha)->SetBlendState(Blend::Multiply);
 	
 	GameObject::Initialize();
 }
@@ -37,4 +37,9 @@ void Shadow::Update(double deltaTime)
 void Shadow::Draw() const
 {
 	GameObject::Draw();
+}
+
+void Shadow::SetAlpha(const float& alpha)
+{
+	_mRenderer->SetAlpha(alpha);
 }

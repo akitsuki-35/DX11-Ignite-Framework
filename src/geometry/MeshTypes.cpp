@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/07/26
-*	@updated : 2026/12/06
+*	@updated : 2026/12/16
 *============================================================*/
 #include "MeshTypes.h"
 #include "Vector2.h"
@@ -317,4 +317,52 @@ bool MeshType::Unevenness::GetHeight(const DESC& desc, float x, float z, float& 
     }
 
     return true;
+}
+
+MeshType::Ring::DATA MeshType::Ring::Create(const DESC& desc)
+{
+    // リング生成
+
+    DATA data{};
+
+    if (desc.Segments < 3 || desc.Radius <= 0.0f || desc.Width <= 0.0f || desc.Width >= desc.Radius * 2.0f) {
+        return data;
+    }
+
+    float innerRadius = desc.Radius - desc.Width * 0.5f;
+    float outerRadius = desc.Radius + desc.Width * 0.5f;
+
+    for (uint32_t i = 0; i <= desc.Segments; i++) {
+        float angle = DirectX::XM_2PI * static_cast<float>(i) / desc.Segments;
+
+        float x = std::cos(angle);
+        float z = std::sin(angle);
+
+        Element::VERTEX3D inner{};
+        inner.Position = { x * innerRadius, 0.0f, z * innerRadius };
+        inner.Normal = { 0.0f, 1.0f, 0.0f };
+        inner.Diffuse = desc.Diffuse;
+        inner.TexCoord = { 0.0f, static_cast<float>(i) / desc.Segments };
+
+        Element::VERTEX3D outer = inner;
+        outer.Position = { x * outerRadius, 0.0f, z * outerRadius };
+        outer.TexCoord.x = 1.0f;
+
+        data.Vertices.push_back(inner);
+        data.Vertices.push_back(outer);
+    }
+
+    for (uint32_t i = 0; i < desc.Segments; i++) {
+        uint32_t n = i * 2;
+
+        data.Indices.push_back(n);
+        data.Indices.push_back(n + 2);
+        data.Indices.push_back(n + 1);
+
+        data.Indices.push_back(n + 1);
+        data.Indices.push_back(n + 2);
+        data.Indices.push_back(n + 3);
+    }
+
+    return data;
 }

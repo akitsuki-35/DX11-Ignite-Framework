@@ -137,7 +137,7 @@ public:
 
 	// セッター
 	Renderer* SetColor(const DirectX::XMFLOAT4& color);
-	Renderer* SetAlpha(const float& color);
+	Renderer* SetAlpha(const float& alpha);
 	Renderer* SetParameter(const DirectX::XMFLOAT4& parameter);
 
 private:
