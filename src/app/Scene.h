@@ -92,10 +92,10 @@ public:
 		テンプレート関数
 	------------------------------------------------------------*/
 	// オブジェクト追加
-	template <typename T>
-	static T* AddGameObject() {
+	template <typename T, typename... Args>
+	static T* AddGameObject(Args&&... args) {
 		auto gameObject = std::make_unique<T>();
-		gameObject->Initialize();
+		gameObject->Initialize(std::forward<Args>(args)...);
 		T* ptr = gameObject.get();
 		_mGameObjects.push_back(std::move(gameObject));
 
