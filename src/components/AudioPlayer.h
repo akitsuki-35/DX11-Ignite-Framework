@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/09
-*	@updated : 2026/12/07
+*	@updated : 2026/12/23
 *============================================================*/
 #pragma once
 
@@ -33,6 +33,9 @@ private:
 
 	// ボリューム
 	float mVolume{ 1.0f };
+
+	// 再生中？
+	bool mPlaying{ false };
 
 public:
 	// マスタリングボイス初期化・解放
@@ -65,5 +68,8 @@ public:
 
 	// ボリューム変更
 	AudioPlayer* SetVolume(float Volume);
+
+	// 再生中？
+	bool IsPlaying() const { return mPlaying; }
 };
 

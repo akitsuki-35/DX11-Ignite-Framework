@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/05/12
-*	@updated : 2026/11/25
+*	@updated : 2026/12/23
 *============================================================*/
 #pragma once
 
@@ -71,7 +71,7 @@ public:
 	GameObject& SetScale(const Vector3& scale);
 	GameObject& SetWorldMatrix(const DirectX::XMMATRIX& world);
 	GameObject& SetTag(const std::string& tag);
-	void SetDestroy() { mDestroy = true; }
+	virtual void SetDestroy() { mDestroy = true; }
 	
 	/*------------------------------------------------------------
 		テンプレート関数
