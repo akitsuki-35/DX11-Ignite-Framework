@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 *	@updated : 2026/11/11
-* 　@date	 : 2026/12/10
+* 　@date	 : 2026/12/23
 *============================================================*/
 #include "Collider.h"
 #include "Animator.h"
@@ -150,26 +150,10 @@ Vector3 Collider::GetWorldCenter() const
         return _mOwner->GetPosition() + mCenter;
     }
 
-    // 追従ノードあり
-    const DirectX::XMFLOAT4X4* nodeMatrix =  _mAnimator->GetNodeGlobalMatrix(mRootNode);
-
-    // ノードが存在しない
-    if (!nodeMatrix) {
-        return _mOwner->GetPosition() + mCenter;
-    }
-
-    // ノードのモデル空間上の位置
-    DirectX::XMVECTOR nodePos = DirectX::XMVectorSet(nodeMatrix->_41, nodeMatrix->_42, 
-        nodeMatrix->_43, 1.0f);
-
-    // オブジェクトのワールド行列でワールド座標に変換
-    nodePos = DirectX::XMVector3TransformCoord(nodePos, _mOwner->GetTransform().GetWorldMatrix());
-
-    DirectX::XMFLOAT3 worldPos{};
-    DirectX::XMStoreFloat3(&worldPos, nodePos);
+    Vector3 nodePos = _mAnimator->GetNodePosition(mRootNode);
 
     // 追従ノードからのオフセット
-    return Vector3{worldPos.x, worldPos.y, worldPos.z} + mCenter;
+    return nodePos + mCenter;
 }
 
 /*------------------------------------------------------------

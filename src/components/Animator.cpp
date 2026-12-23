@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/07
-*	@updated : 2026/12/16
+*	@updated : 2026/12/23
 *============================================================*/
 #include "Animator.h"
 #include "Model.h"
@@ -163,9 +163,26 @@ int Animator::GetCurrentFrame() const
     return static_cast<int>(mCurrent.ElapsedTime);
 }
 
-const DirectX::XMFLOAT4X4* Animator::GetNodeGlobalMatrix(const std::string& nodeName) const
+Vector3 Animator::GetNodePosition(const std::string& nodeName) const
 {
-    return mSkeleton.GetGlobalMatrix(nodeName);
+    const DirectX::XMFLOAT4X4* nodeMatrix = getNodeGlobalMatrix(nodeName);
+
+    // ノードが存在しない
+    if (!nodeMatrix) {
+        return Vector3();
+    }
+
+    // ノードのモデル空間上の位置
+    DirectX::XMVECTOR nodePos = DirectX::XMVectorSet(nodeMatrix->_41, nodeMatrix->_42,
+        nodeMatrix->_43, 1.0f);
+
+    // オブジェクトのワールド行列でワールド座標に変換
+    nodePos = DirectX::XMVector3TransformCoord(nodePos, _mOwner->GetTransform().GetWorldMatrix());
+
+    DirectX::XMFLOAT3 worldPos{};
+    DirectX::XMStoreFloat3(&worldPos, nodePos);
+
+    return worldPos;
 }
 
 void Animator::updateCurrent(double deltaTime)
@@ -838,4 +855,9 @@ void Animator::updateSpring(const float& dt)
     // 現在座標を次フレームの移動速度計算用に保存
     mPrevPosition = currentPosition;
     mPositionInitialized = true;
+}
+
+const DirectX::XMFLOAT4X4* Animator::getNodeGlobalMatrix(const std::string& nodeName) const
+{
+    return mSkeleton.GetGlobalMatrix(nodeName);
 }
