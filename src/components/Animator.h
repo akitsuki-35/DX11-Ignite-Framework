@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/07
-*	@updated : 2026/12/16
+*	@updated : 2026/12/23
 *============================================================*/
 #pragma once
 
@@ -112,8 +112,8 @@ public:
     // アニメーションの現在の経過時間（フレーム）を取得
     int GetCurrentFrame() const;
 
-    // 指定ノードのグローバル行列取得
-    const DirectX::XMFLOAT4X4* GetNodeGlobalMatrix(const std::string& nodeName) const;
+    // 指定ノードの座標取得
+    Vector3 GetNodePosition(const std::string& nodeName) const;
 
     // アニメーション取得
     Animation* GetCurrentAnim() const { return mCurrent._Animation; }
@@ -149,4 +149,7 @@ private:
     // スプリングボーン関連
     void initSpring();
     void updateSpring(const float& dt);
+
+    // 指定ノードのグローバル行列取得
+    const DirectX::XMFLOAT4X4* getNodeGlobalMatrix(const std::string& nodeName) const;
 };
