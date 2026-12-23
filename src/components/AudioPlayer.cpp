@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/08/09
-*	@updated : 2026/09/16
+*	@updated : 2026/12/23
 *============================================================*/
 #include "AudioPlayer.h"
 #include "AudioManager.h"
@@ -118,6 +118,7 @@ void AudioPlayer::Play(bool isLoop)
 	
 	// 再生
 	mSourceVoice->Start();
+	mPlaying = true;
 }
 
 void AudioPlayer::Pause()
@@ -125,6 +126,7 @@ void AudioPlayer::Pause()
 	// 一時停止
 	if (mSourceVoice) {
 		mSourceVoice->Stop();
+		mPlaying = false;
 	}
 }
 
@@ -133,6 +135,7 @@ void AudioPlayer::Resume()
 	// 再開
 	if (mSourceVoice) {
 		mSourceVoice->Start();
+		mPlaying = true;
 	}
 }
 
@@ -142,6 +145,7 @@ void AudioPlayer::Stop()
 	if (mSourceVoice) {
 		mSourceVoice->Stop();
 		mSourceVoice->FlushSourceBuffers();
+		mPlaying = false;
 	}
 }
 
