@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/10/07
-*	@updated : 2026/11/08
+*	@updated : 2026/12/26
 *============================================================*/
 #include "Input.h"
 
@@ -25,6 +25,10 @@ void Input::Initialize()
 		{ InputKey::Right, { KeyCode::D, ButtonCode::Right }},
 		{ InputKey::Up, { KeyCode::W, ButtonCode::Up }},
 		{ InputKey::Down, { KeyCode::S, ButtonCode::Down }},
+		{ InputKey::DPadLeft,{ KeyCode::Z, ButtonCode::Left } },
+		{ InputKey::DPadRight,{ KeyCode::V, ButtonCode::Right } },
+		{ InputKey::DPadUp,{ KeyCode::X, ButtonCode::Up } },
+		{ InputKey::DPadDown,{ KeyCode::C, ButtonCode::Down } },
 		{ InputKey::Start, { KeyCode::Shift, ButtonCode::Start }},
 		{ InputKey::Select, { KeyCode::Ctrl, ButtonCode::Select }}
 	};
