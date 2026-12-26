@@ -4,7 +4,7 @@
 *
 * 　@author  : @akitsuki-35（https://github.com/akitsuki-35）
 * 　@date	 : 2026/10/07
-*	@updated : 2026/12/08
+*	@updated : 2026/12/26
 *============================================================*/
 #pragma once
 
@@ -27,6 +27,10 @@ enum class InputKey : int
 	Right,
 	Up,
 	Down,
+	DPadLeft,
+	DPadRight,
+	DPadUp,
+	DPadDown,
 	Start,
 	Select,
 
